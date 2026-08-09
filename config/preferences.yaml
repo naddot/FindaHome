@@ -1,0 +1,67 @@
+# ==============================================================================
+# AUTOMATED PROPERTY ENGINE: HOUSE-HUNTING BRIEF & PREFERENCES
+# ==============================================================================
+
+# ==========================================
+# 1. WHAT I'M LOOKING FOR (Property & Location)
+# ==========================================
+property:
+  minimum_bedrooms: 2
+  minimum_floor_area_m2: 45.0
+  excluded_types:
+    - studio
+
+location:
+  preferred_neighborhoods:
+    - marchmont
+    - bruntsfield
+    - trinity
+    - leith
+    - morningside
+    - stockbridge
+    - portobello
+    - duddingston
+    - carrick knowe
+
+# ==========================================
+# 2. DEALBREAKERS (Hard Preference Gates)
+# ==========================================
+dealbreakers:
+  maximum_council_tax_band: D
+  ground_floor_requires_garden: true
+  garden_required_floor_levels:
+    - ground
+    - lower_ground
+
+# ==========================================
+# 3. MONEY (Financial Limits & Simulation)
+# ==========================================
+budget:
+  maximum_cash_required: 21000.0
+  near_limit_buffer: 2000.0
+  offer_premium_percent: 5.0
+  mortgage_ltv: 0.95
+  legal_fee: 1800.0
+
+# ==========================================
+# 4. THINGS I LIKE (Soft Preference Weights)
+# ==========================================
+preferences:
+  private_garden: 15
+  shared_garden: 8
+  balcony: 10
+  south_facing: 10
+  west_facing: 6
+  double_glazing: 8
+  gas_heating: 5
+  preferred_neighborhood: 12
+
+# ==========================================
+# 5. NEIGHBORHOOD ALIAS MAPPING
+# ==========================================
+neighborhood_mapping:
+  leith walk: leith
+  newhaven: leith
+  comely bank: stockbridge
+  newington: marchmont
+  tollcross: bruntsfield

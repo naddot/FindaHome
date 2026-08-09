@@ -1,0 +1,33 @@
+# Security & Environment Variables
+.env
+.env.local
+*.env
+
+# SQLite Databases & Storage
+*.db
+*.sqlite
+*.sqlite3
+properties.db
+temp_pdfs/
+logs/
+
+# Python Virtual Environment & Bytecode
+venv/
+env/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing & Linting Caches
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# IDE & OS Files
+.vscode/
+.idea/
+.DS_Store
+*.swp

@@ -1,0 +1,14 @@
+[Unit]
+Description=Automated Property Engine (Edinburgh Search, Evaluation & Notification)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/naddot/projects/FindaHome
+ExecStart=/home/naddot/projects/FindaHome/venv/bin/python3 -m src.main
+User=naddot
+EnvironmentFile=-/home/naddot/projects/FindaHome/.env
+
+[Install]
+WantedBy=multi-user.target

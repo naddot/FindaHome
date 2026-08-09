@@ -1,0 +1,16 @@
+[Unit]
+Description=FindaHome Interactive Telegram Bot Daemon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/naddot/projects/FindaHome
+ExecStart=/home/naddot/projects/FindaHome/venv/bin/python3 -m src.bot
+User=naddot
+Restart=always
+RestartSec=10
+EnvironmentFile=-/home/naddot/projects/FindaHome/.env
+
+[Install]
+WantedBy=multi-user.target
