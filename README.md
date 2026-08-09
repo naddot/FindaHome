@@ -10,6 +10,8 @@
 
 **FindaHome** is a headless, automated property discovery and intelligence engine built for the Scottish real estate market (specifically Edinburgh). It scrapes listings, downloads Home Report PDFs, uses Google Gemini to extract exact property valuations and EPC ratings, models exact First Time Buyer (FTB) cash requirements using Scottish tax law, and delivers high-yield notifications straight to your phone via Telegram or terminal CLI.
 
+For a detailed architectural deep-dive and usage walkthrough, see [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md).
+
 ---
 
 ## 🌟 Key Features
