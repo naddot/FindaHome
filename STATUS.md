@@ -4,16 +4,16 @@ Goal: a clean ESPC (Edinburgh only) listings database. No PDFs, no alerts, no sc
 Branch: refactor/repo-sweep. Baseline: 30 tests pass on main.
 
 ## Milestones
-1. [open] Schema: `listings` (one row per ESPC URL) + `listing_snapshots` (price, status, date, one row per run). Plain SQL.
+1. [hit] Schema (src/schema.sql, 5 tests): `listings` (one row per ESPC URL) + `listing_snapshots` (price, status, date, one row per run). Plain SQL.
 2. [open] Scraper writes only to the new schema. Parse saved HTML in tests, no live calls.
 3. [open] Cut parked code: bot, notifier, scoring, preferences, explainer, Gemini parser, financial engine, PDF extractor, their tests, config and deps.
 4. [open] Trim README and docs to match. Delete the old `db.py` queries nobody calls.
 
 ## Now
-Plan written. Waiting for review before any deletes (checkpoint after step 1 and before step 3).
+Schema drafted and tested, not yet used by the scraper. Waiting for review before step 2.
 
 ## Next
-Draft the schema in `docs/` or as SQL in `src/db.py`, show it, then build.
+Step 2: rewrite the scraper to write to the new tables.
 
 ## Findings and decisions
 - Decided: ESPC only, Edinburgh only, PDFs later, notifications later.

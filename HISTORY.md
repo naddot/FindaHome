@@ -1,4 +1,5 @@
 # HISTORY
+- Added `src/schema.sql` (listings + listing_snapshots), tested in isolation. Nothing uses it yet.
 
 ## 09/12/2026
 - Reviewed repo, baseline 30 tests pass, wrote the reset plan (ESPC only, DB first).
