@@ -47,3 +47,26 @@ def test_one_snapshot_per_run(conn):
     conn.execute("INSERT INTO listing_snapshots (listing_id, observed_at, price) VALUES (?, 't1', 250000)", (lid,))
     with pytest.raises(sqlite3.IntegrityError):
         conn.execute("INSERT INTO listing_snapshots (listing_id, observed_at, price) VALUES (?, 't1', 240000)", (lid,))
+
+
+def test_bad_council_tax_band_rejected(conn):
+    with pytest.raises(sqlite3.IntegrityError):
+        conn.execute("INSERT INTO listings (url, council_tax_band, first_seen, last_seen) VALUES ('u', 'Z', 'x', 'x')")
+
+
+def test_floor_area_must_be_positive(conn):
+    with pytest.raises(sqlite3.IntegrityError):
+        conn.execute("INSERT INTO listings (url, floor_area_m2, first_seen, last_seen) VALUES ('u', 0, 'x', 'x')")
+
+
+def test_one_distance_per_listing_and_place(conn):
+    lid = add_listing(conn)
+    row = "INSERT INTO listing_distances (listing_id, place_name, place_kind, straight_line_m) VALUES (?, 'Gym', 'gym', 800)"
+    conn.execute(row, (lid,))
+    with pytest.raises(sqlite3.IntegrityError):
+        conn.execute(row, (lid,))
+
+
+def test_distance_needs_real_listing(conn):
+    with pytest.raises(sqlite3.IntegrityError):
+        conn.execute("INSERT INTO listing_distances VALUES (999, 'Gym', 'gym', 800, NULL)")
