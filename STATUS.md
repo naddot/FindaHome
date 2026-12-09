@@ -10,7 +10,7 @@ Branch: refactor/repo-sweep. Baseline: 30 tests pass on main.
 4. [open] Trim README and docs to match. Delete the old `db.py` queries nobody calls.
 
 ## Now
-Schema drafted and tested, not yet used by the scraper. Waiting for review before step 2.
+Step 0 done (data sources tested). Stopped for review: OpenStreetMap area counts have no working source yet.
 
 ## Next
 Step 2: rewrite the scraper to write to the new tables.
@@ -22,3 +22,5 @@ Step 2: rewrite the scraper to write to the new tables.
 - Scraper has a broad `except Exception` that hides failures, and it imports scoring for neighbourhood names.
 - The `neighborhood_canonical` mapping lives in `scoring.py` and `config.py`. Keep only if we want area grouping.
 - Parked code stays in git history on `main`.
+- Step 0 (09/12/2026): postcodes.io works (lat, lon, ward, LSOA). OSRM walking route works (routing.openstreetmap.de; 5.3km took 71 min on foot, as expected). Overpass: main server says this IP is permanently banned, two mirrors return a database error. Area counts from OSM are blocked until we pick a source (local Geofabrik Scotland extract, or retry later).
+- Plan file: ~/.claude/plans/and-yes-we-ve-got-delightful-moore-of-d3999b31-f7eb-4e58-bfd9-88a1ae5eb6d7.md
