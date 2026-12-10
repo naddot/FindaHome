@@ -5,7 +5,8 @@ Branch: refactor/repo-sweep. Baseline: 30 tests pass on main.
 
 ## Milestones
 1. [hit] Schema v2 (src/schema.sql, 9 tests): `listings` (one row per ESPC URL) + `listing_snapshots` (price, date, one row per run). Plain SQL.
-2. [hit] Parser: src/listing_parser.py, 4 tests on 5 saved pages. 3. [open] Scraper writes only to the new schema, skips known listings.
+2. [hit] Parser: src/listing_parser.py, 4 tests on 5 saved pages.
+3. [open] Scraper writes only to the new schema, skips known listings.
 4. [open] Cut parked code: bot, notifier, scoring, preferences, explainer, Gemini parser, financial engine, PDF extractor, their tests, config and deps.
 5. [open] Trim README and docs to match. Delete the old `db.py` queries nobody calls.
 
