@@ -11,6 +11,7 @@ env_path = BASE_DIR / ".env"
 load_dotenv(dotenv_path=env_path, override=True)
 
 DB_PATH = BASE_DIR / "properties.db"
+LISTINGS_DB_PATH = BASE_DIR / "listings.db"
 TEMP_DIR = BASE_DIR / "temp_pdfs"
 PREFERENCES_YAML_PATH = BASE_DIR / "config" / "preferences.yaml"
 TEMP_DIR.mkdir(parents=True, exist_ok=True)

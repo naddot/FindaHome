@@ -1,6 +1,7 @@
 # HISTORY
 
 ## 10/12/2026
+- Step 3: scraper rewritten (src/scraper.py, src/listings_db.py), 16 tests, live run twice. Live run found a bug fixtures missed: promoted listings repeat across pages.
 - Step 2: src/listing_parser.py plus 5 saved ESPC pages in tests/fixtures, 4 parser tests. Garden flag changed to 1/NULL after finding 0 was a false "no".
 
 ## 09/12/2026

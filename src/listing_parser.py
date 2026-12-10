@@ -19,6 +19,14 @@ FLOORS = {"basement": "basement", "ground": "ground", "first": "first", "second"
           "fourth": "fourth_plus", "fifth": "fourth_plus", "top": "fourth_plus"}
 
 
+def parse_price(text: str):
+    """Return (price, price_text, price_type), all None when no price is shown."""
+    m = PRICE.search(text)
+    if not m:
+        return None, None, None
+    return int(m.group(2).replace(",", "")), m.group(0), PRICE_TYPES.get(m.group(1).lower())
+
+
 def _first(pattern: str, text: str):
     m = re.search(pattern, text, re.I)
     return m.group(1) if m else None
@@ -44,7 +52,7 @@ def parse_listing_page(html: str) -> dict:
     if address and (m := POSTCODE.search(address)):
         postcode = f"{m.group(1)} {m.group(2)}"
 
-    price_m = PRICE.search(text)
+    price, price_text, price_type = parse_price(text)
     title_words = title.lower().split()
     # "double upper flat": the floor word is rarely there, "upper"/"lower" are ambiguous so they stay None.
     floor_level = next((FLOORS[w] for w in title_words if w in FLOORS), None)
@@ -72,7 +80,7 @@ def parse_listing_page(html: str) -> dict:
         "has_garden": 1 if features and re.search(r"garden(?! membership)", features, re.I) else None,
         "has_balcony": 1 if features and "balcony" in features.lower() else None,
         "key_features": features,
-        "price": int(price_m.group(2).replace(",", "")) if price_m else None,
-        "price_text": price_m.group(0) if price_m else None,
-        "price_type": PRICE_TYPES.get(price_m.group(1).lower()) if price_m else None,
+        "price": price,
+        "price_text": price_text,
+        "price_type": price_type,
     }
