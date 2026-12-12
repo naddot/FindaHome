@@ -1,20 +1,20 @@
 # STATUS
 
 Goal: a clean ESPC (Edinburgh only) listings database. No PDFs, no alerts, no scoring yet.
-Branch: refactor/repo-sweep. Baseline on main: 30 tests pass.
+Branch: refactor/repo-sweep. Baseline on main: 30 tests pass; now 17 (old pipeline tests cut).
 
 ## Milestones
 1. [hit] Schema v2 (src/schema.sql, 9 tests): `listings` (one row per ESPC URL) + `listing_snapshots` (price, date, one row per run). Plain SQL.
 2. [hit] Parser: src/listing_parser.py, 4 tests on 5 saved pages.
 3. [hit] Scraper (src/scraper.py, src/listings_db.py): writes listings.db, skips detail fetch for known listings with unchanged price. Live run: 35 listings in 33s, rerun 5s.
-4. [open] Cut parked code: bot, notifier, scoring, preferences, explainer, Gemini parser, financial engine, PDF extractor, their tests, config and deps.
-5. [open] Trim README and docs to match. Delete the old `db.py` queries nobody calls.
+4. [hit] Parked code cut (bot, notifier, scoring, preferences, explainer, Gemini, PDFs, old db, CLI, systemd, scripts). Kept src/financial_engine.py (LBTT only) and config/preferences.yaml.
+5. [hit] README, CLAUDE.md, .env.example, requirements trimmed. 17 tests pass.
 
 ## Now
-Scraper done. Old pipeline (main.py, bot, scoring, etc.) no longer imports, so tests/test_bot.py fails until it is cut. Waiting for your OK to cut (next milestone).
+Cut done, ready for PR review.
 
 ## Next
-Cut parked code, then step 4 of the plan: places.yaml, postcode lookup and distances.
+Plan step 4: config/places.yaml (git-ignored), postcode lookup via postcodes.io, distances, shortlist command. Needs your work, gym and friend postcodes. Raise MAX_PAGES_TO_SCRAPE for fair-price medians.
 
 ## Findings and decisions
 - Decided: ESPC only, Edinburgh only, PDFs later, notifications later.
@@ -29,4 +29,3 @@ Cut parked code, then step 4 of the plan: places.yaml, postcode lookup and dista
 - Parser (10/12/2026): has_garden and has_balcony are 1 or NULL, never 0, because the features text cannot prove absence. floor_level is NULL for "upper"/"lower" flats. Old parse_* functions in scraper.py are now duplicates, delete when the scraper is rewritten.
 - Scraper (10/12/2026): 3 pages is 35 distinct listings, not 60 (12 per page, promoted ones repeat). Fill rates on 35: floor area 29, EPC 34, council tax 31, tenure 31, floor level 16, garden 13, balcony 2. Raise MAX_PAGES_TO_SCRAPE for the fair-price medians.
 - No removal tracking yet: `status` stays 'active', use last_seen. A garage listing sneaks in (property_type NULL).
-- No systemd units are installed on this machine (checked user and system), so cutting the old pipeline breaks nothing live.

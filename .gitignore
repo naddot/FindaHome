@@ -7,7 +7,6 @@
 *.db
 *.sqlite
 *.sqlite3
-properties.db
 temp_pdfs/
 logs/
 
