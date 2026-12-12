@@ -11,10 +11,10 @@ Branch: refactor/repo-sweep. Baseline on main: 30 tests pass; now 17 (old pipeli
 5. [hit] README, CLAUDE.md, .env.example, requirements trimmed. 17 tests pass.
 
 ## Now
-Cut done, ready for PR review.
+Plan step 4 built: src/places.py geocodes listings (postcodes.io bulk) and stores straight-line distances. Waiting on config/places.yaml (your real postcodes).
 
 ## Next
-Plan step 4: config/places.yaml (git-ignored), postcode lookup via postcodes.io, distances, shortlist command. Needs your work, gym and friend postcodes. Raise MAX_PAGES_TO_SCRAPE for fair-price medians.
+1. Your places.yaml. 2. Shortlist command: filters, price per m2 vs district median, cash needed (reuse calculate_ftb_lbtt), CSV. 3. Walking minutes for shortlisted listings only (OSRM works). 4. Raise MAX_PAGES_TO_SCRAPE.
 
 ## Findings and decisions
 - Decided: ESPC only, Edinburgh only, PDFs later, notifications later.
@@ -30,3 +30,4 @@ Plan step 4: config/places.yaml (git-ignored), postcode lookup via postcodes.io,
 - Scraper (10/12/2026): 3 pages is 35 distinct listings, not 60 (12 per page, promoted ones repeat). Fill rates on 35: floor area 29, EPC 34, council tax 31, tenure 31, floor level 16, garden 13, balcony 2. Raise MAX_PAGES_TO_SCRAPE for the fair-price medians.
 - No removal tracking yet: `status` stays 'active', use last_seen. A garage listing sneaks in (property_type NULL).
 - Fill-rate guard (12/12/2026): each run records core-field fill rates in scrape_runs and raises ParserBroken below 80% (needs 5+ parsed pages). Live: price, postcode, bedrooms, EPC 100%, council tax 87% over 23 pages. Council tax is closest to the threshold. The scraper cannot rebuild its own parser, so a failure means ask Claude to rebuild src/listing_parser.py.
+- Places (12/12/2026): 58 listings measured against 4 example places, test only, rows deleted afterwards. The bulk postcode lookup took about 45s that run (57 postcodes), slower than expected, cause unchecked. Distances rewrite on every run, lat/lon cached on the listing.

@@ -30,3 +30,6 @@ htmlcov/
 .idea/
 .DS_Store
 *.swp
+
+# Personal places (work, gym, friends)
+config/places.yaml

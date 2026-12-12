@@ -1,0 +1,7 @@
+# Copy to config/places.yaml (git-ignored) and use your own postcodes.
+# kind is one of: work, gym, friend, supermarket, coffee, wine, beer, pub
+places:
+  - {name: Work, kind: work, postcode: "EH1 1YZ"}
+  - {name: My gym, kind: gym, postcode: "EH3 9DR"}
+  - {name: Alex, kind: friend, postcode: "EH6 5QB"}
+  - {name: Favourite coffee shop, kind: coffee, postcode: "EH2 2ER"}

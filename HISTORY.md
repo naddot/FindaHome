@@ -1,6 +1,7 @@
 # HISTORY
 
 ## 12/12/2026
+- Step 4 (part 1): src/places.py, example places config, 3 tests, live check on 58 listings. Deleted old properties.db. Needs the user's real postcodes before it is useful.
 - Fill-rate guard: scrape_runs table, ParserBroken error below 80%, 18 tests, live run clean.
 - Step 4: cut parked code (about 4,000 lines), 17 tests pass. config.py down to 15 lines, deps from 8 to 4.
 
