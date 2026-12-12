@@ -47,3 +47,10 @@ CREATE TABLE IF NOT EXISTS listing_distances (
     walk_min        REAL CHECK (walk_min >= 0),   -- NULL until routed, only done for shortlisted listings
     PRIMARY KEY (listing_id, place_name)
 );
+
+-- One row per scrape run: how many detail pages were parsed and how many had each core field. Falling rates mean ESPC changed its layout.
+CREATE TABLE IF NOT EXISTS scrape_runs (
+    observed_at TEXT PRIMARY KEY,
+    pages_parsed INTEGER NOT NULL,
+    fill_rates  TEXT NOT NULL             -- JSON, e.g. {"price": 1.0, "postcode": 1.0}
+);

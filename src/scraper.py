@@ -3,6 +3,7 @@
 Every run adds one price snapshot per listing seen. The detail page is fetched only for new listings
 or when the price on the search card changed.
 """
+import json
 import re
 import time
 from datetime import datetime, timezone
@@ -17,6 +18,26 @@ from src.listing_parser import parse_listing_page, parse_price
 
 BASE_URL = "https://espc.com"
 PAGE_DELAY_S = 1.0
+CORE_FIELDS = ("price", "postcode", "bedrooms", "epc_rating", "council_tax_band")  # about 90% or more filled on live pages
+MIN_FILL_RATE = 0.8
+MIN_PAGES_TO_JUDGE = 5  # too few detail pages in a run says nothing about the layout
+
+
+class ParserBroken(RuntimeError):
+    pass
+
+
+def check_fill_rates(conn, parsed, now):
+    """Record fill rates of the core fields for this run's parsed pages. Raise if any is below MIN_FILL_RATE."""
+    if not parsed:
+        return
+    rates = {f: round(sum(p[f] is not None for p in parsed) / len(parsed), 2) for f in CORE_FIELDS}
+    conn.execute("INSERT INTO scrape_runs VALUES (?, ?, ?)", (now, len(parsed), json.dumps(rates)))
+    conn.commit()
+    print(f"[scraper] fill rates over {len(parsed)} parsed pages: {rates}")
+    low = {f: r for f, r in rates.items() if r < MIN_FILL_RATE}
+    if low and len(parsed) >= MIN_PAGES_TO_JUDGE:
+        raise ParserBroken(f"fill rate below {MIN_FILL_RATE} for {low}: ESPC layout probably changed, rebuild src/listing_parser.py")
 
 
 def clean_url(raw_url: str) -> str:
@@ -51,6 +72,7 @@ def scrape(conn, max_pages: int = MAX_PAGES_TO_SCRAPE) -> dict:
     session = requests.Session()
     session.headers["User-Agent"] = USER_AGENT
     counts = {"new": 0, "repriced": 0, "unchanged": 0}
+    parsed = []
     seen = set()  # the same listing can appear on several result pages (promoted ones)
 
     for page in range(1, max_pages + 1):
@@ -70,10 +92,12 @@ def scrape(conn, max_pages: int = MAX_PAGES_TO_SCRAPE) -> dict:
                 time.sleep(0.5)
                 facts = parse_listing_page(get(session, url))
                 listings_db.save_listing(conn, url, facts, now)
+                parsed.append(facts)
                 counts["new" if known is None else "repriced"] += 1
             conn.commit()
         time.sleep(PAGE_DELAY_S)
 
+    check_fill_rates(conn, parsed, now)
     print(f"[scraper] {counts} in {time.monotonic() - started:.1f}s")
     return counts
 

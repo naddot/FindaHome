@@ -1,6 +1,7 @@
 # HISTORY
 
 ## 12/12/2026
+- Fill-rate guard: scrape_runs table, ParserBroken error below 80%, 18 tests, live run clean.
 - Step 4: cut parked code (about 4,000 lines), 17 tests pass. config.py down to 15 lines, deps from 8 to 4.
 
 ## 10/12/2026

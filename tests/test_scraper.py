@@ -67,3 +67,16 @@ def test_run_twice_then_price_change(fake_site, tmp_path):
     assert conn.execute("SELECT COUNT(*) FROM listing_snapshots").fetchone()[0] == 6
     row = conn.execute("SELECT * FROM listings WHERE url = ?", (LISTING_5,)).fetchone()
     assert (row["postcode"], row["floor_area_m2"], row["council_tax_band"]) == ("EH15 2DT", 88.0, "D")
+
+
+def test_low_fill_rate_raises_and_is_recorded(tmp_path):
+    conn = listings_db.connect(tmp_path / "t.db")
+    good = {f: 1 for f in scraper.CORE_FIELDS}
+    scraper.check_fill_rates(conn, [good] * 5, "t1")  # all filled: fine
+
+    broken = {**good, "postcode": None}
+    with pytest.raises(scraper.ParserBroken, match="postcode"):
+        scraper.check_fill_rates(conn, [broken] * 5, "t2")
+    assert conn.execute("SELECT COUNT(*) FROM scrape_runs").fetchone()[0] == 2
+
+    scraper.check_fill_rates(conn, [broken] * 2, "t3")  # too few pages to judge
